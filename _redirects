@@ -1,3 +1,7 @@
 /l/*  /list.html  200
 
-/tools/*.py  /404.html  404!
+# /tools: only the opt-in page and the stack page are public; everything else (scripts) 404s.
+/tools         /tools/index.html  200!
+/tools/        /tools/index.html  200!
+/tools/stack   /tools/stack.html  200!
+/tools/*       /404.html          404!
