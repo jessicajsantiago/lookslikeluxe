@@ -39,6 +39,10 @@
 <nav class="lk" aria-label="Looks Like Luxe links">
   <a class="main" href="https://www.amazon.com/shop/influencer-bb664b2f" rel="sponsored noopener" target="_blank"><small>Amazon</small>Shop my Amazon storefront</a>
 
+  <h2>Shop my condo</h2>
+  <a href="https://www.amazon.com/dp/B0D78BMTM3?tag=lookslikeluxe-20" rel="sponsored noopener" target="_blank"><small>French doors &amp; mirror frames</small>Black peel + stick trim tape</a>
+  <a href="https://www.amazon.com/dp/B0D8L1HJ4C?tag=lookslikeluxe-20" rel="sponsored noopener" target="_blank"><small>French doors</small>My ceiling-high curtains</a>
+
   <h2>Shop the lists</h2>
   <a href="/blog/last-minute-gifts-for-her.html"><small>New &middot; Gifts</small>Last-minute gifts for her</a>
   <a href="https://www.amazon.com/shop/influencer-bb664b2f/list/37IMUU0BKNBBN?linkCode=spc&amp;tag=lookslikeluxe-20&amp;domainId=influencer" rel="sponsored noopener" target="_blank"><small>New · Christmas</small>Chocolate &amp; gold Christmas living room</a>
@@ -63,7 +67,7 @@
   var IDS = { tt: 'luxefindstt-20', fb: 'luxefindsfb-20', pin: 'luxefindspin-20' };
   var src = (new URLSearchParams(location.search).get('src') || '').toLowerCase();
   var tag = IDS[src] || 'luxefindsweb-20';
-  document.querySelectorAll('a[href*="amazon.com/shop/"]').forEach(function (a) {
+  document.querySelectorAll('a[href*="amazon.com/shop/"], a[href*="amazon.com/dp/"]').forEach(function (a) {
     var u = new URL(a.href);
     u.searchParams.set('tag', tag);
     a.href = u.toString();
