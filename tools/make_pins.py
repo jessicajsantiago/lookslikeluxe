@@ -4,7 +4,7 @@ Reads posts/<slug>.json (needs a "pin" block) and the product photos referenced 
 Writes pins/<slug>-v1-grid.png, -v2-hero.png, -v3-list.png
 "pin" block fields: kicker, h1 (list of 2 lines), sub (italic subtitle for v3), hero_kicker, hero_lines (list of 3),
   hero_tag (small line under hero), cta (button text), hero_index (which product is the hero, default 0),
-  small_idx (4 product indexes for the strip in v2, default [1,2,3,4])"""
+  v2 shows up to 8 products numbered in reading order (small_idx is no longer used)"""
 import json, sys
 from PIL import Image, ImageDraw, ImageFont, ImageEnhance, ImageOps
 
@@ -53,7 +53,7 @@ def fit(d, text, name, size, maxw):
     return font(name, size)
 
 
-def build(slug):
+def build(slug, only=None):
     post = json.load(open(f'posts/{slug}.json', encoding='utf-8'))
     pin = post['pin']; imgs = [p['image'] for p in post['products']]
     n = len(imgs)
@@ -73,18 +73,23 @@ def build(slug):
             fa = font('BOD_I.TTF', 44); fb = font('BOD_B.TTF', 44)
             d.text((x + cell / 2 - d.textlength(a, font=fa) / 2, y + 70), a, font=fa, fill=CHOC); d.text((x + cell / 2 - d.textlength(b, font=fb) / 2, y + 125), b, font=fb, fill=CHOC)
     cta(d, 1352, CHOC, GOLD, pin.get('cta1', 'READ THE GUIDE'))
-    bg.save(f'pins/{slug}-v1-grid.png')
+    if only != 'v2': bg.save(f'pins/{slug}-v1-grid.png')
     # v2 chocolate hero
     bg = patbg(); d = ImageDraw.Draw(bg, 'RGBA'); d.rectangle((0, 0, W, H), fill=(43, 26, 18, 140))
     center(d, pin['hero_kicker'], 64, font('BOD_R.TTF', 34), LIGHT)
     for k, l in enumerate(pin['hero_lines']): center(d, l, 110 + k * 100, fit(d, l, 'BOD_I.TTF', 96, 900), GOLD)
+    # every product is shown, numbered in reading order: the chosen hero is 1, the rest follow
     hi = pin.get('hero_index', 0)
-    c, m = card(imgs[hi], (880, 480), 12); bg.paste(c, (60, 440), m); d.rounded_rectangle((60, 440, 940, 920), radius=26, outline=GOLD, width=4); badge(d, 76, 456, hi + 1)
-    for k, idx in enumerate(pin.get('small_idx', [1, 2, 3, 4])):
-        c, m = card(imgs[idx], (205, 205), 8); x = 60 + k * 225; bg.paste(c, (x, 950), m); d.rounded_rectangle((x, 950, x + 205, 1155), radius=26, outline=GOLD, width=3); badge(d, x + 8, 958, idx + 1)
-    center(d, pin.get('hero_tag', ''), 1190, font('BOD_I.TTF', 46), LIGHT)
-    cta(d, 1290, GOLD, CHOC, pin.get('cta2', 'GET THE LIST'))
+    c, m = card(imgs[hi], (880, 380), 12); bg.paste(c, (60, 430), m); d.rounded_rectangle((60, 430, 940, 810), radius=26, outline=GOLD, width=4); badge(d, 76, 446, 1)
+    rest = [i for i in range(min(n, 8)) if i != hi]; per = (len(rest) + 1) // 2
+    for k, idx in enumerate(rest):
+        row, col = divmod(k, per); count = min(per, len(rest) - row * per)
+        x = (W - (count * 205 + (count - 1) * 20)) // 2 + col * 225; y = 830 + row * 190
+        c, m = card(imgs[idx], (205, 175), 8); bg.paste(c, (x, y), m); d.rounded_rectangle((x, y, x + 205, y + 175), radius=26, outline=GOLD, width=3); badge(d, x + 8, y + 8, k + 2)
+    center(d, pin.get('hero_tag', ''), 1212, font('BOD_I.TTF', 46), LIGHT)
+    cta(d, 1300, GOLD, CHOC, pin.get('cta2', 'GET THE LIST'))
     bg.save(f'pins/{slug}-v2-hero.png')
+    if only == 'v2': return
     # v3 cream list
     bg = Image.new('RGB', (W, H), CREAM); d = ImageDraw.Draw(bg)
     d.rectangle((24, 24, W - 24, H - 24), outline=GOLD, width=3)
