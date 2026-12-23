@@ -37,6 +37,8 @@ body.blog{margin:0;background:var(--cream);color:var(--ink);font-family:"Cormora
 .b-prod p:last-of-type{font-style:italic}
 .b-btn{display:inline-block;font:600 13px "Montserrat",Arial,sans-serif;letter-spacing:.18em;text-transform:uppercase;text-decoration:none;color:var(--choc);background:var(--gold);padding:15px 30px;border-radius:999px;transition:transform .18s,background .18s;box-shadow:0 8px 20px rgba(201,162,94,.35)}
 .b-btn:hover{background:var(--gold2);transform:translateY(-2px)}
+.b-pin{margin-left:10px;background:transparent;color:var(--choc);border:1px solid var(--gold);box-shadow:none}
+.b-pin:hover{background:var(--paper)}
 /* pull quote */
 .b-quote{margin:20px -22px 70px;padding:56px 28px;text-align:center;background:var(--choc) url(/images/blog/pattern.png);background-size:235px;position:relative;color:var(--gold)}
 .b-quote:before{content:"";position:absolute;inset:0;background:rgba(43,26,18,.82)}
