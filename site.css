@@ -42,6 +42,8 @@ body.site{margin:0;background:var(--cream);color:var(--ink);font-family:"Cormora
 .s-body p{margin:0;color:var(--muted);font-size:18px;flex:1}
 .s-btn{display:block;text-align:center;font:600 12px "Montserrat",Arial,sans-serif;letter-spacing:.18em;text-transform:uppercase;text-decoration:none;color:var(--choc);background:var(--gold);padding:14px;border-radius:999px;transition:background .2s,transform .2s}
 .s-btn:hover{background:var(--gold2);transform:translateY(-2px)}
+.s-pin{margin-top:8px;background:transparent;color:var(--choc);border:1px solid var(--gold)}
+.s-pin:hover{background:var(--paper)}
 .s-more{border-top:1px solid var(--line);margin-top:70px;padding:44px 20px 52px;text-align:center;background:#f4ead8}
 .s-more h2{font-family:"Playfair Display",Georgia,serif;font-style:italic;font-weight:500;margin:0 0 14px}
 .s-nudge{max-width:760px;margin:46px auto 0;padding:22px;border:1px dashed var(--gold);border-radius:6px;text-align:center;background:var(--paper)}

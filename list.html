@@ -49,7 +49,16 @@
     var h=document.createElement('h3');h.textContent=p.name;
     var d=document.createElement('p');d.textContent=p.note||'';
     var l=document.createElement('a');l.className='s-btn';l.href=href;l.target='_blank';l.rel='sponsored nofollow noopener';l.textContent='Shop on Amazon';
-    b.appendChild(h);b.appendChild(d);b.appendChild(l);a.appendChild(t);a.appendChild(b);g.appendChild(a);
+    b.appendChild(h);b.appendChild(d);b.appendChild(l);
+    if(p.image){
+      var SITE='https://lookslikeluxe.netlify.app';
+      var pinDesc=p.name+(p.note?'. '+p.note:'');
+      var pin=document.createElement('a');pin.className='s-btn s-pin';
+      pin.href='https://www.pinterest.com/pin/create/button/?url='+encodeURIComponent(SITE+'/l/'+slug)+'&media='+encodeURIComponent(SITE+'/'+p.image)+'&description='+encodeURIComponent(pinDesc);
+      pin.target='_blank';pin.rel='noopener';pin.textContent='Save to Pinterest';
+      b.appendChild(pin);
+    }
+    a.appendChild(t);a.appendChild(b);g.appendChild(a);
   });
   var m=document.getElementById('m'),count=0;
   Object.keys(D.lists).filter(function(k){return k!==slug&&!D.lists[k].hidden}).forEach(function(k){

@@ -14,6 +14,13 @@ GHL_FORM = ('<iframe src="https://api.leadconnectorhq.com/widget/form/gsRUZDDIsJ
             'data-form-id="gsRUZDDIsJEpAF1ZlzP9" data-cookie-consent="true" data-cookie-consent-provider="auto" title="Gift Guide Signup Form"></iframe>'
             '<script src="https://link.msgsndr.com/js/form_embed.js"></script>')
 e = html.escape
+from urllib.parse import quote
+
+
+def pin_url(page_path, image_path, description):
+    """Pinterest 'Save' button link: pins the product image and points back to this page."""
+    return ("https://www.pinterest.com/pin/create/button/?url=" + quote(SITE + page_path, safe="")
+            + "&media=" + quote(f"{SITE}/{image_path}", safe="") + "&description=" + quote(description, safe=""))
 
 
 def nav():
@@ -49,12 +56,14 @@ def build_post(p):
     prods = []
     for i, pr in enumerate(p["products"], 1):
         link = f'https://www.amazon.com/dp/{pr["asin"]}?tag={TAG}'
-        copy = "".join(f"<p>{e(t)}</p>" for t in pr["copy"])
+        pin_href = pin_url(f'/blog/{p["slug"]}.html', pr["image"], pr["name"] + ". Best for: " + pr["best_for"])
+        copy ="".join(f"<p>{e(t)}</p>" for t in pr["copy"])
         prods.append(
             f'<article class="b-prod"><p class="b-num">{i:02d}</p><h2>{e(pr["name"])}</h2>'
             f'<span class="b-best">Best for: {e(pr["best_for"])}</span>'
             f'<a class="b-photo" href="{link}" target="_blank" rel="sponsored nofollow noopener"><img src="/{pr["image"]}" alt="{e(pr["name"])}" loading="lazy"></a>'
-            f'{copy}<a class="b-btn" href="{link}" target="_blank" rel="sponsored nofollow noopener">Shop on Amazon</a></article>')
+            f'{copy}<a class="b-btn" href="{link}" target="_blank" rel="sponsored nofollow noopener">Shop on Amazon</a>'
+            f'<a class="b-btn b-pin" href="{pin_href}" target="_blank" rel="noopener">Save to Pinterest</a></article>')
         q = p.get("interludes", {}).get(str(i))
         if q:
             prods.append(f'<div class="b-quote"><p>&ldquo;{e(q)}&rdquo;</p></div>')
