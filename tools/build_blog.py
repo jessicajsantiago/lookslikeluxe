@@ -17,9 +17,9 @@ e = html.escape
 from urllib.parse import quote
 
 
-def pin_url(page_path, image_path, description):
-    """Pinterest 'Save' button link: pins the product image and points back to this page."""
-    return ("https://www.pinterest.com/pin/create/button/?url=" + quote(SITE + page_path, safe="")
+def pin_url(target_url, image_path, description):
+    """Pinterest 'Save' button link: a shoppable pin. The pin links straight to the Amazon product (target_url)."""
+    return ("https://www.pinterest.com/pin/create/button/?url=" + quote(target_url, safe="")
             + "&media=" + quote(f"{SITE}/{image_path}", safe="") + "&description=" + quote(description, safe=""))
 
 
@@ -56,7 +56,7 @@ def build_post(p):
     prods = []
     for i, pr in enumerate(p["products"], 1):
         link = f'https://www.amazon.com/dp/{pr["asin"]}?tag={TAG}'
-        pin_href = pin_url(f'/blog/{p["slug"]}.html', pr["image"], pr["name"] + ". Best for: " + pr["best_for"])
+        pin_href = pin_url(link, pr["image"], pr["name"] + ". Best for: " + pr["best_for"] + ". As an Amazon Associate I earn from qualifying purchases.")
         copy ="".join(f"<p>{e(t)}</p>" for t in pr["copy"])
         prods.append(
             f'<article class="b-prod"><p class="b-num">{i:02d}</p><h2>{e(pr["name"])}</h2>'

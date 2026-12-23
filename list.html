@@ -51,10 +51,11 @@
     var l=document.createElement('a');l.className='s-btn';l.href=href;l.target='_blank';l.rel='sponsored nofollow noopener';l.textContent='Shop on Amazon';
     b.appendChild(h);b.appendChild(d);b.appendChild(l);
     if(p.image){
+      /* Shoppable pin: the pin links straight to the Amazon product listing (same link as Shop on Amazon) */
       var SITE='https://lookslikeluxe.netlify.app';
-      var pinDesc=p.name+(p.note?'. '+p.note:'');
+      var pinDesc=p.name+(p.note?'. '+p.note:'')+' As an Amazon Associate I earn from qualifying purchases.';
       var pin=document.createElement('a');pin.className='s-btn s-pin';
-      pin.href='https://www.pinterest.com/pin/create/button/?url='+encodeURIComponent(SITE+'/l/'+slug)+'&media='+encodeURIComponent(SITE+'/'+p.image)+'&description='+encodeURIComponent(pinDesc);
+      pin.href='https://www.pinterest.com/pin/create/button/?url='+encodeURIComponent(href)+'&media='+encodeURIComponent(SITE+'/'+p.image)+'&description='+encodeURIComponent(pinDesc);
       pin.target='_blank';pin.rel='noopener';pin.textContent='Save to Pinterest';
       b.appendChild(pin);
     }
